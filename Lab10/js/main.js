@@ -21,7 +21,7 @@ function readPositiveInt(message) {
 
 const nDiamond = readPositiveInt("Завдання 1. Введіть розмір ромба n (наприклад, 3):");
 if (nDiamond !== null) {
-    printLine("\n--- Завдання 1: Ромб(n = ${ nDiamond })-- -");
+    printLine(`\n--- Завдання 1: Ромб (n = ${nDiamond}) ---`);
     for (let row = 1; row <= 2 * nDiamond - 1; row++) {
         const k = row <= nDiamond ? row : 2 * nDiamond - row;
         const spaces = " ".repeat(nDiamond - k);
@@ -39,12 +39,12 @@ if (nDiamond !== null) {
 
 const nSeries = readPositiveInt("Завдання 2. Введіть кількість членів ряду n:");
 if (nSeries !== null) {
-    printLine("\n-- - Завдання 2: Ряд(n = ${ nSeries })-- -");
+    printLine(`\n--- Завдання 2: Ряд (n = ${nSeries}) ---`);
     const terms = [];
     let sum = 0;
 
     for (let i = 1; i <= nSeries; i++) {
-        terms.push(i === 1 ? "1" : 1 / "${ i }");
+        terms.push(i === 1 ? "1" : `1/${i}`);
         sum += 1 / i;
     }
 
@@ -76,8 +76,8 @@ while (true) {
     } else if (guess > secret) {
         alert("Менше!");
     } else {
-        alert("Вітаю! Ви вгадали число ${ secret } за ${ attempts } спроб(и).");
-        printLine("Вгадано число ${ secret } за ${ attempts } спроб(и).");
+        alert(`Вітаю! Ви вгадали число ${secret} за ${attempts} спроб(и).`);
+        printLine(`Вгадано число ${secret} за ${attempts} спроб(и).`);
         break;
     }
 }
