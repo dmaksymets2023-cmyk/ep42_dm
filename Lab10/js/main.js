@@ -1,83 +1,68 @@
 console.log("Програма запущена!");
-const out = document.getElementById("output");
-let logText = "";
 
-function printLine(text = "") {
-    console.log(text);
-    logText += text + "\n";
-    if (out) out.textContent = logText;
-}
+// Завдання 1: Ромб з чисел
+let nDiamond = Number(prompt("Завдання 1. Введіть розмір ромба n (наприклад, 3):"));
 
-function readPositiveInt(message) {
-    while (true) {
-        const raw = prompt(message);
-        if (raw === null) return null;
-        const num = Number(raw.trim());
-        if (Number.isInteger(num) && num >= 1) return num;
-        alert("Введіть коректне ціле число >= 1.");
+if (nDiamond >= 1) {
+    console.log("--- Завдання 1: Ромб ---");
+
+    // Верхня частина ромба
+    for (let row = 1; row <= nDiamond; row++) {
+        let line = "";
+        for (let s = 1; s <= nDiamond - row; s++) line += " ";
+        for (let i = 1; i <= row; i++) line += i;
+        for (let i = row - 1; i >= 1; i--) line += i;
+        console.log(line);
+    }
+
+    // Нижня частина ромба
+    for (let row = nDiamond - 1; row >= 1; row--) {
+        let line = "";
+        for (let s = 1; s <= nDiamond - row; s++) line += " ";
+        for (let i = 1; i <= row; i++) line += i;
+        for (let i = row - 1; i >= 1; i--) line += i;
+        console.log(line);
     }
 }
 
+// Завдання 2: Сума ряду
+let nSeries = Number(prompt("Завдання 2. Введіть кількість членів ряду n:"));
 
-const nDiamond = readPositiveInt("Завдання 1. Введіть розмір ромба n (наприклад, 3):");
-if (nDiamond !== null) {
-    printLine(`\n--- Завдання 1: Ромб (n = ${nDiamond}) ---`);
-    for (let row = 1; row <= 2 * nDiamond - 1; row++) {
-        const k = row <= nDiamond ? row : 2 * nDiamond - row;
-        const spaces = " ".repeat(nDiamond - k);
-
-        let asc = "";
-        for (let i = 1; i <= k; i++) asc += i;
-
-        let desc = "";
-        for (let i = k - 1; i >= 1; i--) desc += i;
-
-        printLine(spaces + asc + desc);
-    }
-}
-
-
-const nSeries = readPositiveInt("Завдання 2. Введіть кількість членів ряду n:");
-if (nSeries !== null) {
-    printLine(`\n--- Завдання 2: Ряд (n = ${nSeries}) ---`);
-    const terms = [];
+if (nSeries >= 1) {
     let sum = 0;
+    let text = "";
 
     for (let i = 1; i <= nSeries; i++) {
-        terms.push(i === 1 ? "1" : `1/${i}`);
         sum += 1 / i;
+        if (i === 1) {
+            text += "1";
+        } else {
+            text += " + 1/" + i;
+        }
     }
 
-    printLine("Ряд: " + terms.join(" + "));
-    printLine("Сума S = " + sum.toFixed(6));
+    console.log("--- Завдання 2: Ряд ---");
+    console.log("Ряд: " + text);
+    console.log("Сума S = " + sum.toFixed(6));
 }
 
-
-printLine("\n--- Завдання 3: Вгадай число (1..20) ---");
-const secret = Math.floor(Math.random() * 20) + 1;
+// Завдання 3: Вгадай число (1..20)
+let secret = Math.floor(Math.random() * 20) + 1;
 let attempts = 0;
 
+console.log("--- Завдання 3: Вгадай число ---");
+
 while (true) {
-    const input = prompt("Вгадайте число від 1 до 20 (або натисніть Скасувати для виходу):");
-    if (input === null) {
-        printLine("Гру завершено достроково.");
-        break;
-    }
-
-    const guess = Number(input.trim());
-    if (!Number.isInteger(guess) || guess < 1 || guess > 20) {
-        alert("Введіть ціле число в межах від 1 до 20.");
-        continue;
-    }
-
+    let guess = Number(prompt("Вгадайте число від 1 до 20:"));
     attempts++;
+
     if (guess < secret) {
         alert("Більше!");
     } else if (guess > secret) {
         alert("Менше!");
     } else {
         alert(`Вітаю! Ви вгадали число ${secret} за ${attempts} спроб(и).`);
-        printLine(`Вгадано число ${secret} за ${attempts} спроб(и).`);
+        console.log(`Вгадано число ${secret} за ${attempts} спроб(и).`);
         break;
     }
 }
